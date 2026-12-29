@@ -1,0 +1,5 @@
+fastapi
+unicorn
+google-genai
+python-dotenv
+pydantic

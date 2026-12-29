@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Auto & Performance — Instant Quote & Booking</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .card { background: #1e293b; width: 100%; max-width: 440px; border-radius: 14px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 1px solid #334155; }
+    h2 { margin: 0 0 4px; font-size: 1.25rem; color: #38bdf8; }
+    p.sub { margin: 0 0 16px; font-size: 0.85rem; color: #94a3b8; }
+    input, textarea { width: 100%; box-sizing: border-box; background: #0f172a; border: 1px solid #334155; color: #f8fafc; padding: 10px 12px; border-radius: 8px; margin-bottom: 10px; font-size: 0.92rem; }
+    button { width: 100%; background: #0284c7; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    button:hover { background: #0369a1; }
+    .reply-box { margin-top: 16px; background: #0f172a; border-left: 4px solid #22c55e; padding: 12px 14px; border-radius: 8px; font-size: 0.92rem; line-height: 1.5; display: none; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Apex Auto & Performance</h2>
+    <p class="sub">24/7 Instant Quote & Workshop Bay Booking</p>
+    <input id="name" placeholder="Your Name" value="James Carter" />
+    <input id="contact" placeholder="Phone or Email" value="+44 7700 900412" />
+    <input id="vehicle" placeholder="Vehicle / Service Details" value="2019 VW Golf GTI" />
+    <textarea id="message" rows="3" placeholder="Ask about pricing or request a booking...">Hi, how much is a full major service and can I book Thursday at 9am?</textarea>
+    <button onclick="sendInquiry()" id="btn">Get Instant Quote & Book</button>
+    <div class="reply-box" id="reply"></div>
+  </div>
+
+  <script>
+    async function sendInquiry() {
+      const btn = document.getElementById("btn");
+      const replyBox = document.getElementById("reply");
+      btn.disabled = true;
+      btn.innerText = "Checking schedule...";
+      replyBox.style.display = "none";
+
+      try {
+        const res = await fetch("/webhook/inquiry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customer_name: document.getElementById("name").value,
+            contact: document.getElementById("contact").value,
+            vehicle_or_item: document.getElementById("vehicle").value,
+            message: document.getElementById("message").value
+          })
+        });
+        const data = await res.json();
+        replyBox.innerText = data.reply || data.detail;
+        replyBox.style.display = "block";
+      } catch (err) {
+        replyBox.innerText = "Error connecting to server.";
+        replyBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Get Instant Quote & Book";
+      }
+    }
+  </script>
+</body>
+</html>

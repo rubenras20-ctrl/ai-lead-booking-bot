@@ -1,0 +1,31 @@
+{
+  "business_name": "Apex Auto & Performance",
+  "hours": "Monday to Friday, 08:00 - 17:00",
+  "location": "Unit 4, Industrial Estate, Bristol",
+  "services": [
+    {
+      "name": "Full Major Service",
+      "price": "From £240",
+      "duration": "3 hours",
+      "details": "Includes synthetic oil, oil/air/cabin filters, full 40-point inspection, and diagnostic scan."
+    },
+    {
+      "name": "Front Brake Pads & Discs Replacement",
+      "price": "From £195",
+      "duration": "2 hours",
+      "details": "OEM-spec pads and discs fitted, caliper slide service, and brake fluid check."
+    },
+    {
+      "name": "Stage 1 ECU Remap & Dyno Check",
+      "price": "£320",
+      "duration": "2.5 hours",
+      "details": "Custom software calibration for improved torque, throttle response, and fuel efficiency."
+    },
+    {
+      "name": "Full Paint Correction & Ceramic Coating",
+      "price": "From £450",
+      "duration": "1 full day",
+      "details": "Two-stage machine polish followed by a 3-year hydrophobic ceramic sealant."
+    }
+  ]
+}
